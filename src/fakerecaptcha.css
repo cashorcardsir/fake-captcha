@@ -161,3 +161,59 @@
     outline: none;
     cursor:pointer;
 }
+/* Image and audio challenge */
+.fkrc-verifywin-window {
+    width: min(310px, calc(100vw - 12px));
+    z-index: 1000;
+    box-sizing: border-box;
+}
+.fkrc-verifywin-window-arrow { z-index: 1001; }
+.fkrc-verifywin-main { padding: 5px 0 0; }
+.fkrc-image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+}
+.fkrc-image-tile {
+    position: relative;
+    padding: 0;
+    border: 0;
+    background: #d8d8d8;
+    aspect-ratio: 1;
+    cursor: pointer;
+    overflow: hidden;
+}
+.fkrc-image-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 150ms;
+}
+.fkrc-image-tile.fkrc-selected img { transform: scale(.84); }
+.fkrc-image-tile.fkrc-selected::after {
+    content: '✓';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    border-radius: 50%;
+    background: #4285f4;
+    border: 2px solid white;
+    color: white;
+    font: bold 14px/20px Arial, sans-serif;
+    width: 20px;
+    height: 20px;
+}
+.fkrc-error { color: #d93025; font: 14px Arial, sans-serif; margin: 10px 2px 2px; }
+.fkrc-audio-challenge { font: 14px Arial, sans-serif; padding: 8px 2px; }
+.fkrc-audio-challenge audio { width: 100%; margin: 8px 0 12px; }
+.fkrc-audio-challenge label { display: block; margin-bottom: 6px; }
+.fkrc-audio-challenge input { box-sizing: border-box; width: 100%; padding: 9px; border: 1px solid #999; font-size: 16px; }
+.fkrc-verifywin-footer-left { display: flex; align-items: center; gap: 10px; }
+.fkrc-icon-button { border: 0; padding: 0; width: 28px; height: 30px; color: #737373; background: none; font: bold 27px/30px Arial, sans-serif; cursor: pointer; }
+.fkrc-icon-button:hover { color: #333; }
+.fkrc-info-icon { border: 2px solid currentColor; border-radius: 50%; width: 21px; height: 21px; font: bold 15px/17px Georgia, serif; }
+.fkrc-info { border-top: 1px solid #cecece; padding: 12px 15px; color: #555; font: 13px/1.5 Arial, sans-serif; }
+.fkrc-info a { color: #1a73e8; }
+.fkrc-verifywin-window [hidden] { display: none; }
+.fkrc-verifywin-window button:focus-visible, .fkrc-checkbox:focus-visible, .fkrc-info a:focus-visible { outline: 2px solid #1a73e8; outline-offset: 2px; }
